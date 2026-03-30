@@ -1,0 +1,766 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixMyCity - eThekwini Service Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0d3b4f;
+            --teal: #1a5f7a;
+            --teal-light: #2a7a9a;
+            --accent: #e05a4a;
+            --accent-hover: #c94535;
+            --white: #ffffff;
+            --off-white: #f7f9fb;
+            --gray-light: #eef1f4;
+            --gray: #6b7280;
+            --gray-dark: #374151;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--off-white);
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+
+        /* ── TOP BAR ── */
+        .top-bar {
+            background: var(--navy);
+            color: rgba(255,255,255,0.85);
+            padding: 9px 40px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .top-bar-left span { font-weight: 600; color: #fff; }
+
+        .language-selector {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .language-selector option { background: var(--navy); }
+
+        /* ── MAIN HEADER ── */
+        .main-header {
+            background: var(--white);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gray-light);
+        }
+
+        .logo-text h1 {
+            color: var(--teal);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-text p {
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        /* Auth buttons in header */
+        .header-auth {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-login {
+            padding: 8px 20px;
+            border: 2px solid var(--teal);
+            color: var(--teal);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-login:hover {
+            background: var(--teal);
+            color: white;
+        }
+
+        .btn-register {
+            padding: 8px 20px;
+            background: var(--accent);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-register:hover { background: var(--accent-hover); }
+
+        /* ── NAV MENU ── */
+        .nav-menu {
+            background: var(--teal);
+            padding: 0 40px;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu ul li a {
+            color: rgba(255,255,255,0.88);
+            text-decoration: none;
+            padding: 14px 18px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-menu ul li a:hover {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.07);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            height: 520px;
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                        url("{% static 'reports/images/durban.png' %}");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content { max-width: 700px; padding: 0 20px; }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.9);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-hero:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.12);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-secondary:hover { background: rgba(255,255,255,0.22); }
+
+        /* ── BANNER STRIP ── */
+        .banner-strip {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+            color: white;
+            padding: 36px 40px;
+            text-align: center;
+        }
+
+        .banner-strip h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .banner-strip p { opacity: 0.85; font-size: 15px; }
+
+        /* ── SECTION SHARED ── */
+        .section-title {
+            text-align: center;
+            color: var(--teal);
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        /* ── FEATURES ── */
+        .features {
+            padding: 60px 40px;
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--off-white);
+            border: 1px solid var(--gray-light);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            transition: all 0.25s;
+            cursor: default;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--teal-light);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--teal), var(--navy));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
+
+        /* ── CATEGORIES ── */
+        .categories {
+            padding: 60px 40px;
+            background: var(--gray-light);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            border-color: var(--teal);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .category-card .cat-icon { font-size: 36px; margin-bottom: 12px; }
+
+        .category-card h3 {
+            color: var(--teal);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .category-card p { color: var(--gray); font-size: 13px; }
+
+        /* ── MAP ── */
+        .map-section {
+            padding: 60px 40px;
+            background: var(--white);
+        }
+
+        .map-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-light);
+        }
+
+        .map-container iframe { width: 100%; height: 380px; border: none; display: block; }
+
+        .map-caption {
+            text-align: center;
+            margin-top: 14px;
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* ── STATS ── */
+        .stats {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            margin-top: 6px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.75);
+            padding: 36px 40px;
+            text-align: center;
+        }
+
+        .footer strong { color: white; }
+        .footer p { margin: 5px 0; font-size: 13px; }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin: 16px auto;
+            max-width: 400px;
+        }
+
+        /* ── COOKIE NOTICE ── */
+        .cookie-notice {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            max-width: 520px;
+            margin: 0 auto;
+            background: var(--navy);
+            color: white;
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            font-size: 13px;
+        }
+
+        .btn-accept {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .btn-accept:hover { background: var(--accent-hover); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .main-header { padding: 14px 20px; flex-wrap: wrap; gap: 12px; }
+            .top-bar { padding: 8px 20px; flex-direction: column; gap: 6px; text-align: center; }
+            .nav-menu { padding: 0 10px; }
+            .nav-menu ul { justify-content: center; }
+            .hero { height: auto; padding: 80px 20px; }
+            .hero-content h2 { font-size: 32px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .features, .categories, .map-section { padding: 40px 20px; }
+            .header-auth { gap: 8px; }
+            .btn-login, .btn-register { padding: 7px 14px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            📞 Emergency: <span>080 311 1111</span>
+        </div>
+        <select class="language-selector" id="languageSelect">
+            <option value="en">🌐 English</option>
+            <option value="zu">🌐 isiZulu</option>
+        </select>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <div class="main-header">
+        <div class="logo-area">
+            <div class="logo">
+                <img src="{% static 'reports/images/logo.png' %}" alt="eThekwini Municipality Logo">
+            </div>
+            <div class="logo-text">
+                <h1 id="siteTitle">FixMyCity</h1>
+                <p id="siteSubtitle">eThekwini Service Delivery Platform</p>
+            </div>
+        </div>
+
+        <!-- Login / Register top-right -->
+        <div class="header-auth">
+            <a href="/login/" class="btn-login" id="btnLogin">Login</a>
+            <a href="/register/" class="btn-register" id="btnRegister">Register</a>
+        </div>
+    </div>
+
+    <!-- NAV MENU -->
+    <div class="nav-menu">
+        <ul>
+            <li><a href="/" id="navHome">🏠 Home</a></li>
+            <li><a href="/submit/" id="navReport">📝 Report a Problem</a></li>
+            <li><a href="/my-reports/" id="navTrack">📋 Track My Reports</a></li>
+            <li><a href="/alerts/" id="navAlerts">⚠️ Service Alerts</a></li>
+            <li><a href="/dashboard/" id="navDashboard">📊 Dashboard</a></li>
+        </ul>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">📍 eThekwini Municipality · Durban</div>
+            <h2 id="heroTitle">Report Service Issues in Durban</h2>
+            <p id="heroText">Water leaks &bull; Electricity faults &bull; Potholes &bull; Sewage &bull; Streetlights</p>
+            <div class="hero-buttons">
+                <a href="/submit/" class="btn-hero btn-primary" id="heroBtnReport">📝 Report Now</a>
+                <a href="/my-reports/" class="btn-hero btn-secondary" id="heroBtnTrack">🔍 Track My Report</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER STRIP -->
+    <div class="banner-strip">
+        <h2 id="sizakalaTitle">Sizakala Customer Services</h2>
+        <p id="sizakalaText">Your voice matters. Every report helps us improve service delivery in your community.</p>
+    </div>
+
+    <!-- KEY FEATURES -->
+    <div class="features">
+        <h2 class="section-title" id="improvementsTitle">✨ Key Features</h2>
+        <p class="section-subtitle">Everything you need to report, track and resolve service issues</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📸</div>
+                <h3 id="improve1Title">Upload Photos</h3>
+                <p id="improve1Text">Take a picture of the issue. Better than just text descriptions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3 id="improve2Title">GPS Location</h3>
+                <p id="improve2Text">Auto-detect your location. No need to type addresses.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 id="improve3Title">Track Progress</h3>
+                <p id="improve3Text">See your report status: Received → Assigned → In Progress → Completed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚠️</div>
+                <h3 id="improve4Title">Service Alerts</h3>
+                <p id="improve4Text">Get advance notice of water outages and scheduled maintenance work.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3 id="improve5Title">Get Notifications</h3>
+                <p id="improve5Text">Receive SMS and push notifications about your report updates.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3 id="improve6Title">Simple Design</h3>
+                <p id="improve6Text">Easy to use for everyone, including those less comfortable with apps.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="categories">
+        <h2 class="section-title" id="categoriesTitle">What Can You Report?</h2>
+        <p class="section-subtitle">Select a category to submit a new report</p>
+        <div class="categories-grid">
+            <div class="category-card" onclick="location.href='/submit/'">
+                <div class="cat-icon">💧</div>
+                <h3 id="cat1Title">Water Leaks & Outages</h3>
+                <p id="cat1Text">Burst pipes, water leaks, or no water supply</p>
+            </div>
+            <div class="category-card" onclick="location.href='/submit/'">
+                <div class="cat-icon">⚡</div>
+                <h3 id="cat2Title">Electricity Faults</h3>
+                <p id="cat2Text">Power outages or faulty streetlights</p>
+            </div>
+            <div class="category-card" onclick="location.href='/submit/'">
+                <div class="cat-icon">🕳️</div>
+                <h3 id="cat3Title">Potholes & Roads</h3>
+                <p id="cat3Text">Dangerous potholes and road damage</p>
+            </div>
+            <div class="category-card" onclick="location.href='/submit/'">
+                <div class="cat-icon">🚽</div>
+                <h3 id="cat4Title">Sewage Problems</h3>
+                <p id="cat4Text">Sewage spills or blocked drains</p>
+            </div>
+            <div class="category-card" onclick="location.href='/submit/'">
+                <div class="cat-icon">🗑️</div>
+                <h3 id="cat5Title">Waste Collection</h3>
+                <p id="cat5Text">Missed rubbish collection or illegal dumping</p>
+            </div>
+            <div class="category-card" onclick="location.href='/submit/'">
+                <div class="cat-icon">💡</div>
+                <h3 id="cat6Title">Streetlight Outage</h3>
+                <p id="cat6Text">Broken streetlights in your area</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-section">
+        <h2 class="section-title" id="mapTitle">📍 Recent Reports in Durban</h2>
+        <p class="section-subtitle">Live view of service delivery reports from your community</p>
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d138409.1175827917!2d30.96718784070377!3d-29.95772277852474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ef7f5b7e9f9e8b9%3A0x2f7c5c5c5c5c5c5c!2sDurban%2C%20South%20Africa!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+        </div>
+        <p class="map-caption" id="mapCaption">📍 Showing active service delivery reports across eThekwini</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">1,247</div>
+                <div class="stat-label" id="stat1Label">Reports Resolved</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">342</div>
+                <div class="stat-label" id="stat2Label">Active Reports</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">48 hrs</div>
+                <div class="stat-label" id="stat3Label">Avg Response Time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label" id="stat4Label">Support Available</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p><strong>FixMyCity</strong> — Improving Service Delivery in eThekwini Municipality</p>
+        <hr class="footer-divider">
+        <p>📞 Emergency: 080 311 1111 &nbsp;|&nbsp; 📧 support@fixmycity.gov.za</p>
+        <p>📍 166 K E Masinga Road, Durban</p>
+        <p style="margin-top: 12px; opacity: 0.55;">&copy; 2026 eThekwini Municipality — All Rights Reserved</p>
+    </div>
+
+    <!-- COOKIE NOTICE -->
+    <div class="cookie-notice" id="cookieNotice">
+        <p>🍪 We use cookies to improve your experience on FixMyCity.</p>
+        <button class="btn-accept" onclick="document.getElementById('cookieNotice').style.display='none'">Accept</button>
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                siteTitle: "FixMyCity", siteSubtitle: "eThekwini Service Delivery Platform",
+                btnLogin: "Login", btnRegister: "Register",
+                navHome: "🏠 Home", navReport: "📝 Report a Problem",
+                navTrack: "📋 Track My Reports", navAlerts: "⚠️ Service Alerts", navDashboard: "📊 Dashboard",
+                heroTitle: "Report Service Issues in Durban",
+                heroText: "Water leaks • Electricity faults • Potholes • Sewage • Streetlights",
+                heroBtnReport: "📝 Report Now", heroBtnTrack: "🔍 Track My Report",
+                sizakalaTitle: "Sizakala Customer Services",
+                sizakalaText: "Your voice matters. Every report helps us improve service delivery in your community.",
+                improvementsTitle: "✨ Key Features",
+                improve1Title: "Upload Photos", improve1Text: "Take a picture of the issue. Better than just text descriptions.",
+                improve2Title: "GPS Location", improve2Text: "Auto-detect your location. No need to type addresses.",
+                improve3Title: "Track Progress", improve3Text: "See your report status: Received → Assigned → In Progress → Completed.",
+                improve4Title: "Service Alerts", improve4Text: "Get advance notice of water outages and scheduled maintenance work.",
+                improve5Title: "Get Notifications", improve5Text: "Receive SMS and push notifications about your report updates.",
+                improve6Title: "Simple Design", improve6Text: "Easy to use for everyone, including those less comfortable with apps.",
+                categoriesTitle: "What Can You Report?",
+                cat1Title: "Water Leaks & Outages", cat1Text: "Burst pipes, water leaks, or no water supply",
+                cat2Title: "Electricity Faults", cat2Text: "Power outages or faulty streetlights",
+                cat3Title: "Potholes & Roads", cat3Text: "Dangerous potholes and road damage",
+                cat4Title: "Sewage Problems", cat4Text: "Sewage spills or blocked drains",
+                cat5Title: "Waste Collection", cat5Text: "Missed rubbish collection or illegal dumping",
+                cat6Title: "Streetlight Outage", cat6Text: "Broken streetlights in your area",
+                mapTitle: "📍 Recent Reports in Durban", mapCaption: "📍 Showing active service delivery reports across eThekwini",
+                stat1Label: "Reports Resolved", stat2Label: "Active Reports",
+                stat3Label: "Avg Response Time", stat4Label: "Support Available"
+            },
+            zu: {
+                siteTitle: "FixMyCity", siteSubtitle: "iThekwini Service Delivery Platform",
+                btnLogin: "Ngena", btnRegister: "Bhalisa",
+                navHome: "🏠 Ikhaya", navReport: "📝 Bika Inkinga",
+                navTrack: "📋 Landelela Imibiko Yami", navAlerts: "⚠️ Izaziso Zensiza", navDashboard: "📊 Ideshibhodi",
+                heroTitle: "Bika Izinkinga Zensiza eThekwini",
+                heroText: "Ukuvuza kwamanzi • Izinkinga zikagesi • Imigwaqo • Indle • Izibani",
+                heroBtnReport: "📝 Bika Manje", heroBtnTrack: "🔍 Landelela Umbiko",
+                sizakalaTitle: "Izinsiza Zamakhasimende Sizakala",
+                sizakalaText: "Izwi lakho liyabaluleka. Wonke umbiko usiza ukuthuthukisa ukulethwa kwezinsiza emphakathini wakho.",
+                improvementsTitle: "✨ Izici Ezibalulekile",
+                improve1Title: "Faka Izithombe", improve1Text: "Thatha isithombe senkinga. Kungcono kunezincazelo zombhalo kuphela.",
+                improve2Title: "Indawo ye-GPS", improve2Text: "Ithole indawo yakho ngokuzenzakalela. Akudingeki ukuthi ubhale amakheli.",
+                improve3Title: "Landelela Inqubekelaphambili", improve3Text: "Bona isimo sombiko wakho: Kutholiwe → Kwabelwe → Kuyaqhutshwa → Kuphiwe.",
+                improve4Title: "Izaziso Zensiza", improve4Text: "Thola isaziso sangaphambi kokunqamuka kwamanzi nomsebenzi wokulungisa.",
+                improve5Title: "Thola Izaziso", improve5Text: "Thola imiyalezo nge-SMS nezaziso mayelana nezibuyekezo zombiko wakho.",
+                improve6Title: "Ukuklama Okulula", improve6Text: "Kulula ukusetshenziswa yiwo wonke umuntu.",
+                categoriesTitle: "Yiziphi Izinto Ongazibika?",
+                cat1Title: "Ukuvuza Kwamanzi", cat1Text: "Amapayipi aqhumayo, ukuvuza kwamanzi, noma ukungabi namanzi",
+                cat2Title: "Izinkinga Zikagesi", cat2Text: "Ukunqamuka kukagesi noma izibani ezingasebenzi",
+                cat3Title: "Imigwaqo Nemigodi", cat3Text: "Imigodi elimanyantisa nokulimala komgwaqo",
+                cat4Title: "Izinkinga Zendle", cat4Text: "Ukuchitheka kwendle noma imisele evaliwe",
+                cat5Title: "Ukuqoqwa Kukadoti", cat5Text: "Ukuqoqwa kukadoti okungekho noma ukulahlwa ngokungemthetho",
+                cat6Title: "Izibani Zomgwaqo", cat6Text: "Izibani zomgwaqo eziphukile endaweni yakho",
+                mapTitle: "📍 Imibiko Yakamuva eThekwini", mapCaption: "📍 Imibiko yokulethwa kwezinsiza evela emphakathini wakho",
+                stat1Label: "Imibiko Exazululiwe", stat2Label: "Imibiko Esebenzayo",
+                stat3Label: "Isikhathi Sokuphendula", stat4Label: "Ukusekela Kuyatholakala"
+            }
+        };
+
+        function setLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+            const set = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+            Object.keys(t).forEach(key => set(key, t[key]));
+            localStorage.setItem('fixmycity_language', lang);
+        }
+
+        const sel = document.getElementById('languageSelect');
+        const saved = localStorage.getItem('fixmycity_language') || 'en';
+        sel.value = saved;
+        setLanguage(saved);
+        sel.addEventListener('change', () => setLanguage(sel.value));
+    </script>
+</body>
+</html>

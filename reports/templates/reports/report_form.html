@@ -1,0 +1,52 @@
+{% extends 'reports/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>📝 Report an Issue</h2>
+    <p>Fill in the details below to report a service delivery problem.</p>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <label>📍 Category *</label>
+        <select name="category" required>
+            <option value="">-- Select Issue Type --</option>
+            <option value="water">💧 Water Leak / Outage</option>
+            <option value="electricity">⚡ Electricity Fault</option>
+            <option value="pothole">🕳️ Pothole / Road Damage</option>
+            <option value="sewage">🚽 Sewage Problem</option>
+            <option value="streetlight">💡 Streetlight Outage</option>
+        </select>
+        
+        <label>📍 Location *</label>
+        <input type="text" name="location" id="location" placeholder="e.g., 123 Main Street, Phoenix" required>
+        <button type="button" class="btn" style="background:#2c7da0; color:white; margin-top:5px;" onclick="getLocation()">📍 Use My Current Location</button>
+        <small>📍 GPS will auto-detect your location when you click the button above</small>
+        
+        <label>📸 Upload Photo (Optional)</label>
+        <input type="file" name="image" accept="image/*" capture="environment">
+        <small>Take a picture of the issue for better reporting</small>
+        
+        <label>📝 Description</label>
+        <textarea name="description" rows="4" placeholder="Describe the issue in detail..."></textarea>
+        
+        <button type="submit" class="btn btn-primary">📤 Submit Report</button>
+    </form>
+</div>
+
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${position.coords.latitude}&lon=${position.coords.longitude}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('location').value = data.display_name || `${position.coords.latitude}, ${position.coords.longitude}`;
+                });
+        });
+    } else {
+        alert("Geolocation is not supported by this browser.");
+    }
+}
+</script>
+{% endblock %}

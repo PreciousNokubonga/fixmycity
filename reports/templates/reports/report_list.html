@@ -1,0 +1,76 @@
+{% extends 'reports/base.html' %}
+
+{% block content %}
+<!-- Stats Dashboard -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_reports|default:"0" }}</div>
+        <div class="stat-label">Total Reports</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ pending_reports|default:"0" }}</div>
+        <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ in_progress_reports|default:"0" }}</div>
+        <div class="stat-label">In Progress</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ completed_reports|default:"0" }}</div>
+        <div class="stat-label">Completed</div>
+    </div>
+</div>
+
+<!-- Quick Report Button -->
+<div class="card" style="text-align: center; background: linear-gradient(135deg, #1a5f7a 0%, #0d3b4f 100%); color: white;">
+    <h2 style="color: white; border-bottom: none;">Have a Service Issue?</h2>
+    <p style="margin-bottom: 20px;">Report water leaks, electricity faults, potholes, and more</p>
+    <a href="/submit/" class="btn" style="background: white; color: #1a5f7a;">➕ Report Now</a>
+</div>
+
+<!-- Recent Reports -->
+<div class="card">
+    <h2>📋 Recent Reports in Durban</h2>
+    
+    {% if reports %}
+        {% for report in reports|slice:":5" %}
+        <div class="report-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>
+                    {% if report.category == 'water' %}💧{% elif report.category == 'electricity' %}⚡{% elif report.category == 'pothole' %}🕳️{% else %}🚽{% endif %}
+                    {{ report.get_category_display }}
+                </strong>
+                <span class="status-badge status-{{ report.status }}">{{ report.get_status_display }}</span>
+            </div>
+            <div style="color: #666; font-size: 14px; margin-top: 5px;">📍 {{ report.location }}</div>
+            <div style="color: #999; font-size: 12px; margin-top: 5px;">📅 {{ report.created_at|date:"d M Y H:i" }}</div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No reports yet. Be the first to report an issue!</p>
+    {% endif %}
+</div>
+
+<!-- Service Information -->
+<div class="card">
+    <h2>🏛️ eThekwini Municipality Information</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div>
+            <strong>📞 Emergency Numbers</strong>
+            <p style="margin-top: 10px;">Fire: 10177<br>Police: 10111<br>Ambulance: 10177</p>
+        </div>
+        <div>
+            <strong>⚡ Load Shedding</strong>
+            <p style="margin-top: 10px;">Check your area schedule on our alerts page</p>
+        </div>
+        <div>
+            <strong>💧 Water Updates</strong>
+            <p style="margin-top: 10px;">Real-time water outage notifications</p>
+        </div>
+        <div>
+            <strong>🛣️ Road Maintenance</strong>
+            <p style="margin-top: 10px;">Track pothole repairs in your area</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
